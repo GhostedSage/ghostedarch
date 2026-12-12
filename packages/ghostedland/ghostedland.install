@@ -1,0 +1,7 @@
+post_install() {
+    /usr/share/ghostedland/ghostedland-local-cleanup
+}
+
+post_upgrade() {
+    /usr/share/ghostedland/ghostedland-local-cleanup
+}

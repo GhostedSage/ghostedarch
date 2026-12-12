@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# ghostedland-local-cleanup — moves old GhostedLand copies out of /usr/local.
+#
+# install.sh puts GhostedLand in /usr/local. /usr/local/bin comes before
+# /usr/bin in PATH and /usr/local/share before /usr/share in XDG_DATA_DIRS, so
+# those copies keep running after the pacman packages are installed or
+# upgraded: updates seem to do nothing. Every /usr/local item that a package
+# now provides under /usr is moved to /var/backups/ghostedland-local-install.
+#
+# Runs from the ghostedland package (install/upgrade) and from a pacman hook
+# whenever a Ghosted package changes. Safe to run again: it only moves items
+# whose packaged replacement exists.
+#
+# To keep a /usr/local install on purpose (e.g. while developing), create
+# /etc/ghostedland/keep-local-install.
+
+set -u
+
+ROOT="${GHOSTEDLAND_CLEANUP_ROOT:-}"   # test hook: alternate filesystem root
+LOCAL="${ROOT}/usr/local"
+SYSTEM="${ROOT}/usr"
+
+[ -e "${ROOT}/etc/ghostedland/keep-local-install" ] && exit 0
+[ -d "${LOCAL}" ] || exit 0
+
+# Paths relative to /usr/local and /usr.
+ITEMS=(
+    bin/ghosted-bar
+    bin/ghosted-compositor
+    bin/ghosted-control-center
+    bin/ghosted-greeter
+    bin/ghosted-settings
+    bin/ghosted-setting
+    bin/ghosted-wallpaper
+    bin/ghostedctl
+    bin/ghostedland
+    bin/ghostedland-compositor
+    bin/ghostedland-hwdetect
+    bin/ghostedland-nested
+    bin/start-ghostedland
+    share/wayland-sessions/ghostedland.desktop
+    share/applications/org.ghosted.settings.desktop
+    share/applications/ghosted-bar.desktop
+    share/xdg-desktop-portal/ghostedland-portals.conf
+    share/ghostedland
+)
+
+backup=""
+moved=()
+
+move_aside() {
+    local rel="$1"
+    if [ -z "${backup}" ]; then
+        backup="${ROOT}/var/backups/ghostedland-local-install/$(date +%Y%m%d-%H%M%S)"
+        mkdir -p "${backup}" || return 1
+    fi
+    mkdir -p "${backup}/$(dirname "${rel}")" && mv "${LOCAL}/${rel}" "${backup}/${rel}" && moved+=("/usr/local/${rel}")
+}
+
+for rel in "${ITEMS[@]}"; do
+    { [ -e "${LOCAL}/${rel}" ] || [ -L "${LOCAL}/${rel}" ]; } || continue
+    [ -e "${SYSTEM}/${rel}" ] || continue   # no packaged replacement: leave it
+    move_aside "${rel}"
+done
+# Leftover of install.sh upgrades.
+if [ -e "${LOCAL}/bin/ghosted-compositor.prev" ] && [ -e "${SYSTEM}/bin/ghosted-compositor" ]; then
+    move_aside bin/ghosted-compositor.prev
+fi
+
+[ "${#moved[@]}" -eq 0 ] && exit 0
+
+echo "==> GhostedLand: moved ${#moved[@]} outdated copies from an install.sh install out of /usr/local,"
+echo "    so the updated packages are used instead:"
+printf '      %s\n' "${moved[@]}"
+echo "    Backup: ${backup#"${ROOT}"}"
+echo "    Log out and back in to start the updated desktop."
+exit 0

@@ -4,7 +4,7 @@
 
 pkgname=ghostedland
 pkgver=0.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc="GhostedLand — Complete Unified Wayland Desktop Platform for Ghosted Arch"
 arch=('any')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -22,14 +22,19 @@ depends=(
     'xdg-desktop-portal-gtk'
 )
 options=('!debug' '!strip' '!buildflags')
+install=ghostedland.install
 
 source=(
     "start-ghostedland.sh"
     "ghostedland.desktop"
     "ghostedland-hwdetect.sh"
     "launch-nested.sh"
+    "ghostedland-local-cleanup"
+    "ghostedland-local-cleanup.hook"
 )
 sha256sums=(
+    'SKIP'
+    'SKIP'
     'SKIP'
     'SKIP'
     'SKIP'
@@ -56,6 +61,11 @@ package() {
     # Install portal configuration
     install -dm755 "$pkgdir/usr/share/xdg-desktop-portal"
     install -m644 "$startdir/config/ghostedland-portals.conf" "$pkgdir/usr/share/xdg-desktop-portal/ghostedland-portals.conf"
+
+    # Move outdated install.sh copies out of /usr/local, which would otherwise
+    # shadow these packages (on install/upgrade and whenever a Ghosted package changes)
+    install -Dm755 "$srcdir/ghostedland-local-cleanup" "$pkgdir/usr/share/ghostedland/ghostedland-local-cleanup"
+    install -Dm644 "$srcdir/ghostedland-local-cleanup.hook" "$pkgdir/usr/share/libalpm/hooks/ghostedland-local-cleanup.hook"
 
     # Install wallpapers
     if [ -d "$startdir/wallpapers" ]; then

@@ -1,0 +1,13 @@
+# Keeps old install.sh copies in /usr/local from hiding updated packages.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = ghostedland
+Target = ghosted-*
+Target = ghostedctl
+
+[Action]
+Description = Checking for outdated GhostedLand copies in /usr/local...
+When = PostTransaction
+Exec = /usr/share/ghostedland/ghostedland-local-cleanup

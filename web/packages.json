@@ -122,13 +122,13 @@
 ,
   {
     "name": "ghostedland",
-    "version": "0.1.0-6",
+    "version": "0.1.0-7",
     "description": "GhostedLand — Complete Unified Wayland Desktop Platform for Ghosted Arch",
     "url": "https://github.com/BishalPoudel-1/ghostedarch-tools",
     "size": "9 MB",
     "license": "GPL-3.0",
     "dependencies": ["ghosted-compositor"],
-    "filename": "ghostedland-0.1.0-6-any.pkg.tar.zst"
+    "filename": "ghostedland-0.1.0-7-any.pkg.tar.zst"
   }
 ,
   {
