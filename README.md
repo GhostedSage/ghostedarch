@@ -48,6 +48,16 @@ SigLevel = Required DatabaseOptional
 | `ghostedarch-mirrorlist` | Config file defining repo download nodes | `/etc/pacman.d/ghostedarch-mirrorlist` |
 | `ghostedarch-neofetch` | Sleek customized terminal hardware display wrapper | GhostedArch Glowing ASCII Logo |
 | `ghostedarch-artwork` | Official distro wallpapers and visual icons | 8K AI Generated Cyberpunk Wallpaper |
+| `ghostedland` | The complete GhostedLand desktop (installs everything below) | Session launcher, default configs, wallpapers |
+| `ghosted-compositor` | Native Wayland compositor for GhostedLand | `/usr/bin/ghosted-compositor` |
+| `ghosted-settings` | Settings app: displays, sound, Wi-Fi, Bluetooth, notifications, shortcuts, updates, troubleshooting | `/usr/bin/ghosted-settings` |
+| `ghosted-control-center` | Quick settings overlay and volume/brightness key handler | `/usr/bin/ghosted-control-center` |
+| `ghosted-bar` | Status bar | `/usr/bin/ghosted-bar` |
+| `ghosted-wallpaper` | Wallpaper daemon | `/usr/bin/ghosted-wallpaper` |
+| `ghosted-greeter` | Graphical login screen for greetd | `/usr/bin/ghosted-greeter` |
+| `ghostedctl` | Command-line control and diagnostics | `/usr/bin/ghostedctl` |
+
+Install the whole desktop with `sudo pacman -S ghostedland`, or update an existing install with `sudo pacman -Syu`.
 
 ---
 

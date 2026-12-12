@@ -12,13 +12,24 @@
 ,
   {
     "name": "ghosted-compositor",
-    "version": "0.1.0-4",
+    "version": "0.1.0-5",
     "description": "Native, high-performance Wayland compositor for GhostedLand",
     "url": "https://github.com/BishalPoudel-1/ghostedarch-tools",
     "size": "9 MB",
     "license": "GPL-3.0",
     "dependencies": ["wayland"],
-    "filename": "ghosted-compositor-0.1.0-4-x86_64.pkg.tar.zst"
+    "filename": "ghosted-compositor-0.1.0-5-x86_64.pkg.tar.zst"
+  }
+,
+  {
+    "name": "ghosted-control-center",
+    "version": "0.1.0-1",
+    "description": "Quick settings overlay and media-key handler (volume, brightness, mic, airplane mode) for GhostedLand",
+    "url": "https://github.com/BishalPoudel-1/ghostedarch-tools",
+    "size": "3 MB",
+    "license": "GPL-3.0",
+    "dependencies": ["wayland"],
+    "filename": "ghosted-control-center-0.1.0-1-x86_64.pkg.tar.zst"
   }
 ,
   {
@@ -34,13 +45,13 @@
 ,
   {
     "name": "ghosted-settings",
-    "version": "0.1.0-3",
+    "version": "0.1.0-4",
     "description": "GTK4 and libadwaita desktop settings application for Ghosted Arch",
     "url": "https://github.com/BishalPoudel-1/ghostedarch-tools",
     "size": "25 MB",
     "license": "GPL-3.0",
     "dependencies": ["gtk4"],
-    "filename": "ghosted-settings-0.1.0-3-x86_64.pkg.tar.zst"
+    "filename": "ghosted-settings-0.1.0-4-x86_64.pkg.tar.zst"
   }
 ,
   {
@@ -111,13 +122,13 @@
 ,
   {
     "name": "ghostedland",
-    "version": "0.1.0-5",
+    "version": "0.1.0-6",
     "description": "GhostedLand — Complete Unified Wayland Desktop Platform for Ghosted Arch",
     "url": "https://github.com/BishalPoudel-1/ghostedarch-tools",
     "size": "9 MB",
     "license": "GPL-3.0",
     "dependencies": ["ghosted-compositor"],
-    "filename": "ghostedland-0.1.0-5-any.pkg.tar.zst"
+    "filename": "ghostedland-0.1.0-6-any.pkg.tar.zst"
   }
 ,
   {
