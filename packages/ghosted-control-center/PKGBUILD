@@ -1,0 +1,33 @@
+# Maintainer: Bishal Poudel <bishalpoudel884@gmail.com>
+#
+# Self-contained binary package — all files are bundled alongside this PKGBUILD.
+
+pkgname=ghosted-control-center
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Quick settings overlay and media-key handler (volume, brightness, mic, airplane mode) for GhostedLand"
+arch=('x86_64')
+url="https://github.com/BishalPoudel-1/ghostedarch-tools"
+license=('GPL-3.0')
+
+depends=(
+    'wayland'
+    'libxkbcommon'
+    'wireplumber'
+    'brightnessctl'
+)
+optdepends=(
+    'libpulse: volume control without PipeWire (pactl)'
+    'networkmanager: Wi-Fi toggle and airplane mode'
+    'bluez-utils: Bluetooth toggle'
+    'power-profiles-daemon: power profile switching'
+    'libnotify: on-screen notifications for key presses'
+)
+options=('!debug' '!strip' '!buildflags')
+
+source=("ghosted-control-center")
+sha256sums=('SKIP')
+
+package() {
+    install -Dm755 "$srcdir/ghosted-control-center" "$pkgdir/usr/bin/ghosted-control-center"
+}

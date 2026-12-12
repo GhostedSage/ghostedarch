@@ -1,7 +1,7 @@
 # Maintainer: Bishal Poudel <bishalpoudel884@gmail.com>
 pkgname=ghosted-compositor
 pkgver=0.1.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Native, high-performance Wayland compositor for GhostedLand"
 arch=('x86_64')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -17,6 +17,14 @@ depends=(
     'seatd'
     'libdrm'
     'systemd-libs'
+)
+optdepends=(
+    'xwayland-satellite: run X11-only applications'
+    'xdg-desktop-portal-wlr: screen sharing and portal screenshots'
+    'hyprlock: screen locker bound to SUPER+L (any ext-session-lock locker works)'
+    'grim: screenshots'
+    'slurp: region selection for screenshots'
+    'ghosted-control-center: volume, brightness and other media keys'
 )
 options=('!debug' '!strip' '!buildflags')
 

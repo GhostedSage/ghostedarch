@@ -4,7 +4,7 @@
 
 pkgname=ghosted-settings
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="GTK4 and libadwaita desktop settings application for Ghosted Arch"
 arch=('x86_64')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -21,6 +21,17 @@ depends=(
     'power-profiles-daemon'
     'bluez'
     'networkmanager'
+)
+optdepends=(
+    'mako: Notifications page (Do Not Disturb, popup position and duration)'
+    'pacman-contrib: Software Updates page (checkupdates, paccache)'
+    'libpulse: Sound page device and port selection (pactl)'
+    'gsettings-desktop-schemas: Fonts, Icons & Cursor page'
+    'cliphist: clearing clipboard history on the Privacy page'
+    'hyprlock: Lock Now on the Privacy page'
+    'brightnessctl: brightness control'
+    'wlr-randr: display mode fallback for other wlroots compositors'
+    'yay: AUR updates on the Software Updates page'
 )
 options=('!debug' '!strip' '!buildflags')
 

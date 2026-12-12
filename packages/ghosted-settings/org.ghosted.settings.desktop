@@ -9,4 +9,4 @@ Terminal=false
 StartupNotify=true
 StartupWMClass=org.ghosted.settings
 Categories=Settings;DesktopSettings;HardwareSettings;
-Keywords=Settings;Preferences;Ghosted;Theme;Appearance;Wallpaper;Borders;Gaps;Blur;Animations;Display;Monitor;Brightness;Sound;Audio;Volume;Network;Wifi;Bluetooth;Battery;Power;Keyboard;Mouse;Timezone;Default Apps;
+Keywords=Settings;Preferences;Ghosted;Theme;Appearance;Wallpaper;Borders;Gaps;Blur;Animations;Display;Monitor;Brightness;Sound;Audio;Volume;Network;Wifi;Bluetooth;Battery;Power;Keyboard;Mouse;Timezone;Default Apps;Notifications;Do Not Disturb;Fonts;Icons;Cursor;Dark Mode;Shortcuts;Hotkeys;Privacy;Trash;Clipboard;Updates;Pacman;Language;Locale;Hostname;Lock;Sleep;
