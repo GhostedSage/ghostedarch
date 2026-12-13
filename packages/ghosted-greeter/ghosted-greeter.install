@@ -7,5 +7,32 @@ post_install() {
 
 post_upgrade() {
     post_install
-}
 
+    # Up to 0.1.0-2 this package also owned greetd's /etc/greetd/config.toml
+    # (a file conflict that stopped ghostedland from installing). Our config
+    # now lives in /etc/ghosted/greetd.toml and greetd is pointed at it by
+    # greetd.service.d/ghosted-greeter.conf. pacman removes the old file on
+    # this upgrade, saving it as config.toml.pacsave.
+    local old=/etc/greetd/config.toml
+    if [ ! -e "$old" ]; then
+        # Keep any edits made to the greeter config there (autologin, ...).
+        if [ -f "$old.pacsave" ] && grep -q ghosted-greeter "$old.pacsave"; then
+            cp -f "$old.pacsave" /etc/ghosted/greetd.toml
+            rm -f "$old.pacsave"
+        fi
+        # Give greetd its own config back, for when the greeter is removed.
+        if [ -f "$old.pacnew" ]; then
+            mv -f "$old.pacnew" "$old"
+        else
+            install -dm755 /etc/greetd
+            cat > "$old" <<'CONF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "agreety --cmd /bin/sh"
+user = "greeter"
+CONF
+        fi
+    fi
+}

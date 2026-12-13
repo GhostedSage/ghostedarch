@@ -1,4 +1,4 @@
-# /etc/greetd/config.toml
+# /etc/ghosted/greetd.toml (greetd is pointed here by greetd.service.d/ghosted-greeter.conf)
 # Ghosted Greeter Configuration for greetd
 
 [terminal]
@@ -9,11 +9,12 @@ vt = 1
 switch = false
 
 [default_session]
-# Silent wrapper for cage + ghosted-greeter (prevents cursor and logs on TTY)
+# Silent wrapper: runs ghosted-greeter inside ghosted-compositor's kiosk mode
+# (falling back to cage if the compositor cannot start) and keeps logs off the TTY.
 command = "/usr/share/ghosted-greeter/scripts/start-greeter.sh"
 #
-# Option B: With GhostedLand kiosk / greeter mode
-# command = "ghostedland-compositor --config /etc/ghosted/ghostedland-greeter.conf"
+# Option B: the same thing without the wrapper or the cage fallback
+# command = "ghosted-compositor --backend drm --kiosk ghosted-greeter"
 
 #
 # Option C: Direct Wayland greeter (requires an existing display server)

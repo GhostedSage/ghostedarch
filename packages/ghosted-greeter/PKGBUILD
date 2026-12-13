@@ -4,7 +4,7 @@
 
 pkgname=ghosted-greeter
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Modern, hardware-accelerated Qt6/QML & Rust graphical login manager for greetd"
 arch=('x86_64')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -22,7 +22,7 @@ depends=(
 )
 backup=(
     'etc/ghosted/greeter.toml'
-    'etc/greetd/config.toml'
+    'etc/ghosted/greetd.toml'
 )
 options=('!debug' '!strip' '!buildflags')
 
@@ -30,10 +30,12 @@ source=(
     "ghosted-greeter"
     "ghosted-greeter.toml"
     "greetd-config.toml"
+    "greetd-ghosted.conf"
     "40-ghosted-greeter.rules"
     "20-quiet-printk.conf"
 )
 sha256sums=(
+    'SKIP'
     'SKIP'
     'SKIP'
     'SKIP'
@@ -49,7 +51,13 @@ package() {
     chmod -R a+rx "$pkgdir/usr/share/ghosted-greeter"
 
     install -Dm644 "$srcdir/ghosted-greeter.toml" "$pkgdir/etc/ghosted/greeter.toml"
-    install -Dm644 "$srcdir/greetd-config.toml" "$pkgdir/etc/greetd/config.toml"
+    # greetd configuration. It is NOT installed as /etc/greetd/config.toml:
+    # that file belongs to the greetd package, and owning it too made
+    # pacman refuse to install ghostedland. A systemd drop-in points greetd
+    # at our own file instead.
+    install -Dm644 "$srcdir/greetd-config.toml" "$pkgdir/etc/ghosted/greetd.toml"
+    install -Dm644 "$srcdir/greetd-ghosted.conf" \
+        "$pkgdir/usr/lib/systemd/system/greetd.service.d/ghosted-greeter.conf"
     install -Dm644 "$srcdir/40-ghosted-greeter.rules" "$pkgdir/etc/polkit-1/rules.d/40-ghosted-greeter.rules"
     install -Dm644 "$srcdir/20-quiet-printk.conf" "$pkgdir/etc/sysctl.d/20-quiet-printk.conf"
 }
