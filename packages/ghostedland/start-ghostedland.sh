@@ -100,6 +100,18 @@ if [ -f "${USER_PORTALS}" ] && grep -qi "hyprland" "${USER_PORTALS}" 2>/dev/null
     done
 fi
 
+# Copies in ~/.local/bin (from `install.sh --user` or `test-install.sh`) come
+# before the pacman packages in PATH, so package updates do not take effect
+# while they are there. Say so in the session log.
+for prog in ghosted-compositor ghosted-bar ghosted-settings ghosted-wallpaper \
+            ghosted-control-center ghostedctl; do
+    if [ -x "${HOME}/.local/bin/${prog}" ] && [ -x "/usr/bin/${prog}" ]; then
+        echo "[GhostedLand Launcher] Using ${HOME}/.local/bin/${prog} instead of the packaged" \
+             "/usr/bin/${prog}; package updates to it do not apply until it is removed" \
+             "(uninstall.sh --user or test-uninstall.sh)." >&2
+    fi
+done
+
 # GhostedLand runs on its own native compositor; no other compositor is needed.
 if ! command -v ghosted-compositor >/dev/null 2>&1; then
     echo "[GhostedLand Launcher] ERROR: ghosted-compositor not found in PATH." >&2

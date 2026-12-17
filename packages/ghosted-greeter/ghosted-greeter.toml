@@ -1,5 +1,6 @@
 # Ghosted Greeter Configuration
-# Location: /etc/ghosted/greeter.toml or ~/.config/ghosted/greeter.toml
+# Location: /etc/ghosted/greeter.toml, owned by root and not writable by
+# others (chmod 644); otherwise [session] below is ignored.
 
 [general]
 brand_name = "Ghosted Arch"

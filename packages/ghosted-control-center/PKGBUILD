@@ -4,7 +4,7 @@
 
 pkgname=ghosted-control-center
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Quick settings overlay and media-key handler (volume, brightness, mic, airplane mode) for GhostedLand"
 arch=('x86_64')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"

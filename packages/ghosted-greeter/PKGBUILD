@@ -4,7 +4,7 @@
 
 pkgname=ghosted-greeter
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Modern, hardware-accelerated Qt6/QML & Rust graphical login manager for greetd"
 arch=('x86_64')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -51,6 +51,9 @@ package() {
     chmod -R a+rx "$pkgdir/usr/share/ghosted-greeter"
 
     install -Dm644 "$srcdir/ghosted-greeter.toml" "$pkgdir/etc/ghosted/greeter.toml"
+    # A pristine copy, which the install script restores when the one in
+    # /etc was writable by other users (see ghosted-greeter.install).
+    install -Dm644 "$srcdir/ghosted-greeter.toml" "$pkgdir/usr/share/ghosted-greeter/greeter.toml"
     # greetd configuration. It is NOT installed as /etc/greetd/config.toml:
     # that file belongs to the greetd package, and owning it too made
     # pacman refuse to install ghostedland. A systemd drop-in points greetd

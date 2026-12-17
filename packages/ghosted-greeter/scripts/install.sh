@@ -25,6 +25,17 @@ install -Dm755 target/release/ghosted-greeter /usr/local/bin/ghosted-greeter
 
 echo "==> Installing configuration to /etc/ghosted/greeter.toml..."
 install -dm755 /etc/ghosted
+chmod go-w /etc/ghosted
+# greeter.toml chooses the command run for whoever logs in, so only root may
+# write it. Older versions made it world-writable (666): its contents cannot
+# be trusted then, so it is moved aside and replaced with the default.
+if [[ -f /etc/ghosted/greeter.toml ]] \
+    && { [[ "$(stat -L -c %u /etc/ghosted/greeter.toml)" != 0 ]] \
+        || [[ -n "$(find -L /etc/ghosted/greeter.toml -maxdepth 0 -perm /022)" ]]; }; then
+    echo "    /etc/ghosted/greeter.toml was writable by other users; moved to greeter.toml.untrusted"
+    mv -f /etc/ghosted/greeter.toml /etc/ghosted/greeter.toml.untrusted
+    chmod 600 /etc/ghosted/greeter.toml.untrusted
+fi
 if [[ ! -f /etc/ghosted/greeter.toml ]]; then
     install -m644 ghosted-greeter.toml /etc/ghosted/greeter.toml
 else
@@ -59,20 +70,21 @@ install -Dm644 packaging/20-quiet-printk.conf /etc/sysctl.d/20-quiet-printk.conf
 sysctl -p /etc/sysctl.d/20-quiet-printk.conf 2>/dev/null || true
 
 echo "==> Installing greetd configuration..."
-install -dm755 /etc/greetd
-install -m644 packaging/greetd-config.toml /etc/greetd/config.toml
+# Our own file plus a drop-in pointing greetd at it, exactly like the
+# package; greetd's /etc/greetd/config.toml is left alone.
+install -Dm644 packaging/greetd-config.toml /etc/ghosted/greetd.toml
+install -Dm644 packaging/greetd-ghosted.conf /etc/systemd/system/greetd.service.d/ghosted-greeter.conf
+systemctl daemon-reload 2>/dev/null || true
 
-# Preserve live / custom wallpaper configuration if present
-if [[ -f /var/tmp/ghosted/greeter.toml ]]; then
-    cp /var/tmp/ghosted/greeter.toml /etc/ghosted/greeter.toml
-elif [[ -f /etc/ghosted/greeter.toml ]]; then
-    install -m644 ghosted-greeter.toml /etc/ghosted/greeter.toml
-fi
+# The login wallpaper needs nothing here: Ghosted Settings writes it to
+# /var/tmp/ghosted, which the greeter reads for its looks only. Never copy
+# that world-writable file into /etc/ghosted.
 
 echo "==> Setting permissions..."
 chmod -R a+rx /usr/share/ghosted-greeter
 chmod -R a+r /etc/ghosted
-chmod 666 /etc/ghosted/greeter.toml 2>/dev/null || true
+chown root:root /etc/ghosted/greeter.toml
+chmod 644 /etc/ghosted/greeter.toml
 
 if systemctl list-unit-files greetd.service >/dev/null 2>&1; then
     echo "==> Enabling greetd.service..."

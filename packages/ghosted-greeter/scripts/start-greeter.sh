@@ -13,10 +13,10 @@ if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "${XDG_RUNTIME_DIR}" ]; then
 else
     LOG_FILE="/tmp/ghosted-greeter-${USER:-$(id -u)}.log"
 fi
+# Only ever a root-installed binary, found on PATH (/usr/local/bin first, see
+# below). Never one from a folder other users can write to (such as
+# /var/tmp): the greeter sees every password typed at the login screen.
 GREETER_BIN="ghosted-greeter"
-if [ -x "/var/tmp/ghosted/bin/ghosted-greeter" ]; then
-    GREETER_BIN="/var/tmp/ghosted/bin/ghosted-greeter"
-fi
 
 # The login screen runs on GhostedLand's own compositor in kiosk mode: one
 # fullscreen application, no keybindings, no control socket. If it cannot

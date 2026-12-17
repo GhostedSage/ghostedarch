@@ -1,8 +1,30 @@
+# /etc/ghosted/greeter.toml chooses the command run for whoever logs in, so
+# only root may write it; the greeter ignores its [session] otherwise. Up to
+# 0.1.0-3 a source install made it world-writable (666), so anyone could have
+# edited it: it is moved aside and replaced with the packaged default. The
+# login wallpaper is kept: the greeter reads it from /var/tmp/ghosted.
+secure_greeter_config() {
+    local conf=/etc/ghosted/greeter.toml
+    chmod go-w /etc/ghosted 2>/dev/null
+    [ -e "$conf" ] || return 0
+    if [ "$(stat -L -c %u "$conf")" != 0 ] \
+        || [ -n "$(find -L "$conf" -maxdepth 0 -perm /022)" ]; then
+        mv -f "$conf" "$conf.untrusted"
+        chmod 600 "$conf.untrusted"
+        install -m644 -o root -g root /usr/share/ghosted-greeter/greeter.toml "$conf"
+        rm -f "$conf.pacnew"
+        echo ":: /etc/ghosted/greeter.toml was writable by every user, so anyone could"
+        echo "   have chosen what runs at login. It was moved to greeter.toml.untrusted"
+        echo "   and replaced with the default; review the old file before reusing it."
+    fi
+}
+
 post_install() {
     # Ensure 'greeter' user exists and belongs to video, input, and render groups
     if id greeter &>/dev/null; then
         usermod -aG video,input,render greeter 2>/dev/null || true
     fi
+    secure_greeter_config
 }
 
 post_upgrade() {
