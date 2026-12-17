@@ -21,22 +21,18 @@ SigLevel = Optional TrustAll
 Server = https://ghostedsage.github.io/ghostedarch/repo/x86_64
 ```
 
-### 2. Update Database & Install Keyring
-Run pacman to refresh your system databases and install the official GhostedArch cryptographic keyring package:
+### 2. Update and Install
+Refresh the databases together with a full system upgrade (Arch does not support partial upgrades), then install the desktop:
 
 ```bash
-sudo pacman -Sy
-sudo pacman -S ghostedarch-keyring
+sudo pacman -Syu
+sudo pacman -S ghostedland
 ```
 
-### 3. (Optional) Restrict Signature Requirements
-Once the keyring is installed, you can change your signature trust levels to require verified signatures:
+### 3. Package Signing
+Packages and the database in this repository are **not signed yet**, so keep `SigLevel = Optional TrustAll`.
 
-Under the `[ghostedarch]` section in `/etc/pacman.conf`, update `SigLevel`:
-```ini
-[ghostedarch]
-SigLevel = Required DatabaseOptional
-```
+Do not switch to `SigLevel = Required` (or `Required DatabaseOptional`): until signing is set up, pacman would refuse every package from this repository. The `ghostedarch-keyring` package is already published, ready for when signing is turned on.
 
 ---
 
@@ -47,7 +43,7 @@ SigLevel = Required DatabaseOptional
 | `ghostedarch-keyring` | The official distro GPG keyring | Trusted GPG developers keys |
 | `ghostedarch-mirrorlist` | Config file defining repo download nodes | `/etc/pacman.d/ghostedarch-mirrorlist` |
 | `ghostedarch-neofetch` | Sleek customized terminal hardware display wrapper | GhostedArch Glowing ASCII Logo |
-| `ghostedarch-artwork` | Official distro wallpapers and visual icons | 8K AI Generated Cyberpunk Wallpaper |
+| `ghostedarch-wallpaper` | Official distro wallpapers and branding assets | `/usr/share/backgrounds/ghostedarch/` |
 | `ghostedland` | The complete GhostedLand desktop (installs everything below) | Session launcher, default configs, wallpapers |
 | `ghosted-compositor` | Native Wayland compositor for GhostedLand | `/usr/bin/ghosted-compositor` |
 | `ghosted-settings` | Settings app: displays, sound, Wi-Fi, Bluetooth, notifications, shortcuts, updates, troubleshooting | `/usr/bin/ghosted-settings` |
@@ -56,6 +52,9 @@ SigLevel = Required DatabaseOptional
 | `ghosted-wallpaper` | Wallpaper daemon | `/usr/bin/ghosted-wallpaper` |
 | `ghosted-greeter` | Graphical login screen for greetd | `/usr/bin/ghosted-greeter` |
 | `ghostedctl` | Command-line control and diagnostics | `/usr/bin/ghostedctl` |
+| `ghostednotes` | Visual note-taking app built with Tauri | `/usr/bin/ghostednotes` |
+| `ghostedsetting` | Hyprland control center (Python) | `/usr/bin/ghostedsetting` |
+| `tux-warden` | Security center: virus scanning, rootkit detection, UFW firewall, log auditing | `/usr/bin/tux-warden` |
 
 Install the whole desktop with `sudo pacman -S ghostedland`, or update an existing install with `sudo pacman -Syu`.
 
@@ -76,6 +75,13 @@ This repository utilizes an **automated clean-room Arch compilation container** 
    git push origin main
    ```
 4. **CI/CD Automation**: GitHub Actions will automatically launch a clean `archlinux:latest` Docker environment, invoke `./scripts/build-packages.sh` to compile your PKGBUILD, regenerate the pacman database, and publish everything back to the `gh-pages` branch.
+
+When **updating** an existing package:
+
+- Bump `pkgrel` (or `pkgver`) in its `PKGBUILD`. pacman only offers an update when the version goes up.
+- If an older `.pkg.tar.zst` of that package is committed in `web/repo/x86_64/`, `git rm` it in the same commit, or it is published next to the new one.
+
+The full release flow for the Ghosted desktop packages (building the binaries, copying them here, checking the live repository) is in [`package_manager.md`](https://github.com/BishalPoudel-1/ghostedarch-tools/blob/main/package_manager.md) in `ghostedarch-tools`.
 
 ### Local Mock Building / Assembly
 
