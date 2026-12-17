@@ -4,7 +4,7 @@
 
 pkgname=ghostedland
 pkgver=0.1.0
-pkgrel=7
+pkgrel=8
 pkgdesc="GhostedLand — Complete Unified Wayland Desktop Platform for Ghosted Arch"
 arch=('any')
 url="https://github.com/BishalPoudel-1/ghostedarch-tools"
@@ -52,11 +52,6 @@ package() {
     install -dm755 "$pkgdir/usr/share/wayland-sessions"
     sed "s|^Exec=.*|Exec=/usr/bin/start-ghostedland|" "$srcdir/ghostedland.desktop" > "$pkgdir/usr/share/wayland-sessions/ghostedland.desktop"
     chmod 644 "$pkgdir/usr/share/wayland-sessions/ghostedland.desktop"
-
-    # Install default configurations
-    install -dm755 "$pkgdir/usr/share/ghostedland"
-    install -m644 "$startdir/config/ghostedland.lua" "$pkgdir/usr/share/ghostedland/ghostedland.lua"
-    install -m644 "$startdir/config/ghostedland.conf" "$pkgdir/usr/share/ghostedland/ghostedland.conf"
 
     # Install portal configuration
     install -dm755 "$pkgdir/usr/share/xdg-desktop-portal"
