@@ -46,6 +46,7 @@ Item {
             radius: 8
             color: "#161616"
             border.color: {
+                if (backend && backend.accountLocked) return "#ffb74d"
                 if (backend && backend.authError !== "") return "#cf6679"
                 if (passInput.activeFocus) return "#777777"
                 if (mouseArea.containsMouse) return "#444444"

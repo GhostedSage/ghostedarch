@@ -102,14 +102,17 @@ Item {
             onRequestPrevious: userSel.forceFocus()
         }
 
-        // Subtle Error Message
+        // Subtle Error Message ("Wrong password", or the lock countdown)
         Text {
             id: errorText
             visible: backend ? (backend.authError !== "") : false
             text: backend ? backend.authError : ""
-            color: "#e57373"
+            color: backend && backend.accountLocked ? "#ffb74d" : "#e57373"
             font.family: backend ? backend.fontFamily : "sans-serif"
             font.pixelSize: 13
+            width: parent.width
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignHCenter
             anchors.horizontalCenter: parent.horizontalCenter
             opacity: visible ? 1.0 : 0.0
 
